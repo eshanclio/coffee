@@ -1,0 +1,51 @@
+# --- Swift Package Manager ---------------------------------------------------
+.build/
+.swiftpm/
+# Package.resolved is committed: this is an app, so pin dependency versions.
+
+# --- Build output (scripts/build-app.sh) -------------------------------------
+build/
+*.app
+*.dSYM
+*.dSYM.zip
+*.ipa
+
+# --- Xcode (if the package is ever opened in Xcode) --------------------------
+xcuserdata/
+DerivedData/
+*.xcuserstate
+*.hmap
+timeline.xctimeline
+playground.xcworkspace
+
+# --- macOS --------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon[]
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# --- Editors and IDEs ----------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- Local and agent settings (personal, not shared) --------------------------
+.env
+.env.*
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/.cc-writes/

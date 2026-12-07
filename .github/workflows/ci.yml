@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Lint, build, test, app bundle
+    # Swift 6.2+ (isolated deinit) needs Xcode 26, the default on this image.
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Show toolchain
+        run: |
+          xcode-select -p
+          swift --version
+
+      - name: Validate Info.plist
+        run: plutil -lint Resources/Info.plist
+
+      - name: Lint (swift-format, strict)
+        run: make lint
+
+      - name: Debug build
+        run: make build
+
+      - name: Test
+        run: make test
+
+      - name: Build and sign Coffee.app
+        run: make app
+
+      - name: Check app bundle
+        run: |
+          codesign --verify --deep --strict build/Coffee.app
+          test "$(/usr/libexec/PlistBuddy -c 'Print :LSUIElement' build/Coffee.app/Contents/Info.plist)" = "true"
+
+      - name: Upload Coffee.app
+        uses: actions/upload-artifact@v4
+        with:
+          name: Coffee.app
+          path: build/Coffee.app
+          retention-days: 7
+          if-no-files-found: error
