@@ -48,7 +48,7 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :LSUIElement' build/Coffee.app/Contents/Info.plist)" = "true"
 
       - name: Upload Coffee.app
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Coffee.app
           path: build/Coffee.app
